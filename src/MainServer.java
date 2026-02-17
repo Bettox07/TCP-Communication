@@ -1,13 +1,24 @@
 import java.io.IOException;
+import java.net.Socket;
 
 public class MainServer {
     public static void main(String[] args) {
-        int porta = 12345;
-
+        int porta =4000;
+        Server server ;
         try {
-            Server server = new Server(porta);
+            server = new Server(porta);
+            System.out.println(Stile.BIANCO + Stile.SfondoG + "Server in ascolto" + Stile.RESET);
+            Socket socket= server.attendi();
+            System.out.println(Stile.BIANCO + Stile.SfondoV + "Server connesso al client" + Stile.RESET);
+            server.leggi();
+            server.scrivi(Stile.SfondoB + "SEI TROPPO FORTE, benvenuto nel server!!!"+ Stile.RESET);
+            server.chiudi();
+
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println(Stile.ROSSO +Stile.GRASSETTO +Stile.SOTTOLINEATO + "Errore durante la connessione" + Stile.RESET);
+            System.exit(1);
         }
+
+
     }
 }

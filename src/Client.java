@@ -1,33 +1,52 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.PrintWriter;
 import java.net.Socket;
 
 public class Client {
-    private String nome;
-    private String colore;
-    private Socket socket;
+    String nome;
+    String colore;
+    Socket socket;
 
-
-    public Client(String nome) {
-        this.nome = nome;
+    public Client(String nome){
+        this.nome=nome;
+    }
+    int connetti(String nomeServer, int portaServer)  {
+        try {
+            this.socket=new Socket(nomeServer,portaServer);
+            System.out.println("CLIENT: client connesso al server");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return portaServer;
+    }
+    void scrivi(){
+        try {
+            PrintWriter writer = new PrintWriter(socket.getOutputStream(), true);
+            writer.println("ciao server");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    void leggi() {
+        try {
+            BufferedReader reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            String risposta = reader.readLine();
+            System.out.println("Risposta dal server: " + risposta);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    public Client(String nome, String colore) {
-        this.nome = nome;
-        this.colore = colore;
-    }
+    void chiudi(){
+        try {
+            socket.close();
+        } catch (IOException e) {
 
-    public int connetti(String nomeServer, int portaServer) {
-        return 0;
-    }
-
-    public void scrivi(){
-
-    }
-
-    public void leggi(){
-
-    }
-
-    public void chiudi(){
+            e.printStackTrace();
+        }
 
     }
 }
