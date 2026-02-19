@@ -13,14 +13,14 @@ public class Client {
     public Client(String nome){
         this.nome=nome;
     }
-    int connetti(String nomeServer, int portaServer)  {
+
+    void connetti(String nomeServer, int portaServer)  {
         try {
             this.socket=new Socket(nomeServer,portaServer);
             System.out.println("CLIENT: client connesso al server");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        return portaServer;
     }
     void scrivi(){
         try {
@@ -44,7 +44,6 @@ public class Client {
         try {
             socket.close();
         } catch (IOException e) {
-
             e.printStackTrace();
         }
 

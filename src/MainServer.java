@@ -4,7 +4,7 @@ import java.net.Socket;
 public class MainServer {
     public static void main(String[] args) {
         int porta =4000;
-        Server server ;
+        Server server;
         try {
             server = new Server(porta);
             System.out.println(Stile.BIANCO + Stile.SfondoG + "Server in ascolto" + Stile.RESET);

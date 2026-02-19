@@ -1,5 +1,3 @@
-
-
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -12,7 +10,6 @@ public class Server {
     public Server(int porta) throws IOException {
         this.porta = porta;
         serverSocket = new ServerSocket(porta);
-
     }
 
     public Socket attendi(){
@@ -21,7 +18,6 @@ public class Server {
 
         } catch (IOException e) {
             //server non riesce ad instaurare la connessione con il client
-
         }
         return clientSocket;
     }
